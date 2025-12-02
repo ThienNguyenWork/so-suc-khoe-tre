@@ -1,0 +1,791 @@
+<div class="flex flex-col min-h-screen bg-slate-100 font-sans">
+  
+  @if (!isDoctorView()) {
+  <!-- ADMIN VIEW -->
+  <header class="bg-[#4f46e5] shadow-md sticky top-0 z-40">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <!-- Left Side -->
+        <div class="flex items-center space-x-4">
+          <button 
+            class="text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            [class.invisible]="currentView() === 'main'"
+            (click)="goBack()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <div class="flex items-center space-x-3">
+            <div class="relative w-10 h-10 flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 rounded-full"></div>
+              <div class="relative w-9 h-9 bg-white rounded-full flex items-center justify-center text-indigo-600 font-bold text-xs">
+                EKIDS
+              </div>
+            </div>
+            <span class="text-white font-bold text-lg">MN BÉ NGOAN 3</span>
+          </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="flex items-center space-x-2 md:space-x-4">
+          <button class="hidden md:flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-medium py-2 px-4 rounded-full transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.839 8.839 0 01-4.42-1.242l-.99.33a1 1 0 01-1.12-1.388l.331-.99A8.839 8.839 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM4.415 14.183a.997.997 0 01-.21-1.09l.66-1.983a5.965 5.965 0 018.27 0l.66 1.982a.997.997 0 01-.21 1.09 6.01 6.01 0 01-8.27 0z" clip-rule="evenodd" />
+            </svg>
+            <span>Liên hệ</span>
+          </button>
+          <button class="hidden md:flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-medium py-2 px-4 rounded-full transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.546-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Hướng dẫn sử dụng</span>
+          </button>
+          <div class="bg-white/10 hover:bg-white/20 text-white font-medium py-2 px-4 rounded-full transition-colors flex items-center space-x-3 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0012 11z" clip-rule="evenodd" />
+            </svg>
+            <span class="hidden sm:inline">Xin chào, {{ adminName() }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  @if (currentView() === 'main') {
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+      <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 md:p-12 w-full max-w-4xl text-center flex flex-col items-center">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Hệ thống quản lý trường học</h1>
+        <p class="text-gray-500 mt-2 mb-8">Chọn chức năng bạn muốn sử dụng</p>
+        
+        <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg w-full text-lg transition-colors shadow-md hover:shadow-lg">
+          QUẢN LÝ HOẠT ĐỘNG CỦA NHÀ TRƯỜNG
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-8">
+          <div class="border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-4 hover:shadow-lg hover:border-indigo-400 transition-all cursor-pointer group">
+            <div class="bg-sky-100 rounded-lg p-4 transition-colors group-hover:bg-indigo-100">
+              <svg class="h-12 w-12 text-sky-600 group-hover:text-indigo-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-gray-700 text-center">Sổ theo dõi sức khoẻ trẻ</span>
+          </div>
+          <div class="border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-4 hover:shadow-lg hover:border-indigo-400 transition-all cursor-pointer group">
+            <div class="bg-red-100 rounded-lg p-4 transition-colors group-hover:bg-indigo-100">
+              <svg class="h-12 w-12 text-red-500 group-hover:text-indigo-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6-2.292m0 0v14.25" />
+              </svg>
+            </div>
+            <span class="font-semibold text-gray-700 text-center">Sổ bé ngoan</span>
+          </div>
+          <div (click)="setView('linkDashboard')" class="border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-4 hover:shadow-lg hover:border-indigo-400 transition-all cursor-pointer group">
+            <div class="bg-amber-100 rounded-lg p-4 transition-colors group-hover:bg-indigo-100">
+              <svg class="h-12 w-12 text-amber-600 group-hover:text-indigo-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+              </svg>
+            </div>
+            <span class="font-semibold text-gray-700 text-center">Tạo đường dẫn</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  }
+  
+  @if (currentView() === 'linkDashboard') {
+    <main class="flex-grow p-4 sm:p-6 md:p-8">
+      <div class="container mx-auto">
+        <div class="border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                <a href="#" class="border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-lg" aria-current="page">
+                    Dành cho Bác sĩ
+                </a>
+            </nav>
+        </div>
+        <div class="mt-8">
+            <div class="mb-8">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Năm học</label>
+                <div class="flex items-center space-x-4">
+                    @for(year of availableYears(); track year) {
+                        <button (click)="selectYear(year)" 
+                                [class.bg-blue-600]="selectedYear() === year"
+                                [class.text-white]="selectedYear() === year"
+                                [class.shadow-md]="selectedYear() === year"
+                                [class.shadow-blue-500/20]="selectedYear() === year"
+                                [class.bg-white]="selectedYear() !== year"
+                                [class.text-gray-700]="selectedYear() !== year"
+                                [class.hover:bg-gray-100]="selectedYear() !== year"
+                                class="relative px-5 py-3 font-semibold rounded-xl transition-all flex items-center space-x-2 border border-gray-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span>Năm học {{ year }}</span>
+                             @if(selectedYear() === year) {
+                                <div class="absolute -bottom-[2px] left-1/2 -translate-x-1/2 w-11/12 h-1 bg-blue-300 rounded-t-full"></div>
+                             }
+                        </button>
+                    }
+                    <button (click)="addNewYear()" 
+                            class="w-12 h-12 flex items-center justify-center bg-gray-100 text-gray-500 rounded-full hover:bg-gray-200 transition-colors text-2xl font-light border-2 border-white shadow-sm hover:shadow-md">
+                        +
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+              @for (period of currentYearPeriods(); track period.id) {
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4"
+                  [class.border-gray-300]="getLinkStatus(period.link) === 'none'"
+                  [class.border-green-500]="getLinkStatus(period.link) === 'active'"
+                  [class.border-red-500]="getLinkStatus(period.link) === 'expired'">
+                  <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">{{ period.name }}</h3>
+                    @switch (getLinkStatus(period.link)) {
+                      @case ('none') { <span class="text-xs font-semibold px-2 py-1 bg-gray-200 text-gray-700 rounded-full">Chưa tạo</span> }
+                      @case ('active') { <span class="text-xs font-semibold px-2 py-1 bg-green-200 text-green-800 rounded-full">Đang hoạt động</span> }
+                      @case ('expired') { <span class="text-xs font-semibold px-2 py-1 bg-red-200 text-red-800 rounded-full">Đã hết hạn</span> }
+                    }
+                  </div>
+                  @if (period.link; as link) {
+                    <div class="space-y-4">
+                      <div class="flex items-center bg-slate-100 p-2 rounded-md">
+                        <input type="text" [value]="link.url" readonly class="bg-transparent text-sm text-gray-600 w-full outline-none">
+                        <div class="flex items-center ml-2 space-x-2">
+                          <button (click)="copyLink(link)" class="px-3 py-1 text-sm font-semibold rounded-md transition-colors"
+                            [class.bg-indigo-600]="copiedLinkId() !== link.id"
+                            [class.hover:bg-indigo-700]="copiedLinkId() !== link.id"
+                            [class.text-white]="copiedLinkId() !== link.id"
+                            [class.bg-green-600]="copiedLinkId() === link.id">
+                            {{ copiedLinkId() === link.id ? 'Copied!' : 'Copy' }}
+                          </button>
+                          <button (click)="goToLoginPage(period)" class="px-3 py-1 text-sm font-semibold rounded-md transition-colors bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap">
+                            Đi đến
+                          </button>
+                        </div>
+                      </div>
+                      <div class="text-sm text-gray-500 grid grid-cols-2 gap-2">
+                        <span>Ngày tạo: {{ link.createdAt.toLocaleDateString('vi-VN') }}</span>
+                        <span>Hết hạn: {{ link.expiresAt.toLocaleDateString('vi-VN') }}</span>
+                        <span>Bác sĩ đăng nhập: {{ getLoggedInCountForPeriod(period) }}</span>
+                      </div>
+                      <div class="pt-2">
+                           <button (click)="showDetails(period)" class="w-full text-center bg-indigo-100 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-200 transition-colors">
+                              Xem chi tiết
+                          </button>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="text-center py-8">
+                      <p class="text-gray-500 mb-4">Chưa có đường dẫn cho đợt khám này.</p>
+                      <button (click)="generateLinkForPeriod(period.id)"
+                        class="bg-indigo-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg">
+                        + Tạo đường dẫn
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+        </div>
+      </div>
+    </main>
+  }
+  } @else {
+  <!-- DOCTOR VIEW -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center space-x-4">
+                @if(!loggedInDoctorInfo()) {
+                    <button (click)="goBack()" class="text-gray-500 hover:bg-gray-100 p-2 rounded-full transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </button>
+                }
+                <div class="flex items-center space-x-3">
+                    <div class="relative w-10 h-10 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 rounded-full"></div>
+                        <div class="relative w-9 h-9 bg-white rounded-full flex items-center justify-center text-indigo-600 font-bold text-xs">EKIDS</div>
+                    </div>
+                    <span class="text-gray-800 font-bold text-lg">MN BÉ NGOAN 3</span>
+                </div>
+            </div>
+            @if(loggedInDoctorInfo(); as doctor) {
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-sm font-medium text-gray-800">Xin chào, {{ displayedUserName() }}</div>
+                    </div>
+                    <button (click)="logout()" class="flex items-center space-x-2 bg-red-50 text-red-600 font-medium py-2 px-4 rounded-full hover:bg-red-100 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>Đăng xuất</span>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+  </header>
+
+  @if(currentView() === 'doctorLogin') {
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+      <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 md:p-10 w-full max-w-2xl">
+          <div class="text-center mb-8">
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Thông tin Bác sĩ</h1>
+              <p class="text-gray-500 mt-2">Vui lòng nhập thông tin và chọn chuyên khoa khám.</p>
+          </div>
+          <div class="space-y-6">
+              <div>
+                  <label for="doctorName" class="block text-sm font-medium text-gray-700 mb-1">Họ và tên</label>
+                  <input type="text" id="doctorName" [value]="doctorName()" (input)="handleNameInput($event)" (blur)="markNameAsTouched()"
+                         class="block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 sm:text-sm"
+                         [class.border-gray-300]="!doctorNameError()"
+                         [class.focus:border-indigo-500]="!doctorNameError()"
+                         [class.focus:ring-indigo-500]="!doctorNameError()"
+                         [class.border-red-500]="doctorNameError()"
+                         [class.focus:border-red-500]="doctorNameError()"
+                         [class.focus:ring-red-500]="doctorNameError()"
+                         placeholder="Nguyễn Văn A">
+                  @if(doctorNameError()) {
+                    <p class="mt-1 text-sm text-red-600">{{ doctorNameError() }}</p>
+                  }
+              </div>
+              <div>
+                  <label for="doctorCccd" class="block text-sm font-medium text-gray-700 mb-1">Số CCCD (12 chữ số)</label>
+                  <input type="text" id="doctorCccd" [value]="doctorCccd()" (input)="handleCccdInput($event)" (blur)="markCccdAsTouched()"
+                         maxlength="12" inputmode="numeric" pattern="[0-9]*"
+                         class="block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 sm:text-sm"
+                         [class.border-gray-300]="!doctorCccdError()"
+                         [class.focus:border-indigo-500]="!doctorCccdError()"
+                         [class.focus:ring-indigo-500]="!doctorCccdError()"
+                         [class.border-red-500]="doctorCccdError()"
+                         [class.focus:border-red-500]="doctorCccdError()"
+                         [class.focus:ring-red-500]="doctorCccdError()"
+                         placeholder="012345678910">
+                  @if(doctorCccdError()) {
+                    <p class="mt-1 text-sm text-red-600">{{ doctorCccdError() }}</p>
+                  }
+              </div>
+              <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Chuyên khoa khám</label>
+                  @if(doctorSpecialtiesError()) {
+                    <p class="mb-2 text-sm text-red-600">{{ doctorSpecialtiesError() }}</p>
+                  }
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    @for(specialty of specialtiesList; track specialty) {
+                      <label class="flex items-center space-x-3 p-3 rounded-lg border hover:bg-gray-50 cursor-pointer transition-colors"
+                             [class.border-gray-200]="!doctorSpecialtiesError()"
+                             [class.border-red-500]="doctorSpecialtiesError()">
+                        <input type="checkbox" [checked]="doctorSpecialties()[specialty]" (change)="toggleSpecialty(specialty)" class="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-gray-700 font-medium">{{ specialty }}</span>
+                      </label>
+                    }
+                  </div>
+              </div>
+          </div>
+          <div class="mt-8">
+              <button (click)="submitLogin()" [disabled]="!isLoginFormValid()"
+                      class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors">
+                  Đăng nhập
+              </button>
+          </div>
+      </div>
+    </main>
+  }
+  
+  @if(currentView() === 'doctorDashboard') {
+    <main class="flex-grow flex h-[calc(100vh-4rem)]">
+      <div class="w-1/3 max-w-md bg-white border-r border-gray-200 flex flex-col">
+        <div class="p-4 border-b space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">Danh sách Học sinh</h2>
+          <div class="inline-flex items-center justify-start p-1 bg-gray-100 rounded-full shadow-inner">
+              <div class="px-3 py-1 flex items-center space-x-2 bg-blue-100 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                </svg>
+                <span class="text-sm font-semibold text-blue-800">Tổng số HS: <span class="font-bold">{{ totalStudents() }}</span> em</span>
+              </div>
+              <div class="h-4 w-px bg-gray-300 mx-1"></div>
+              <button (click)="toggleUnexaminedFilter()" 
+                      class="px-3 py-1 flex items-center space-x-2 rounded-full transition-colors"
+                      [class.bg-white]="showUnexaminedOnly()"
+                      [class.shadow-sm]="showUnexaminedOnly()"
+                      [class.border]="showUnexaminedOnly()"
+                      [class.border-gray-200]="showUnexaminedOnly()"
+                      [class.bg-transparent]="!showUnexaminedOnly()">
+                  <div class="w-2.5 h-2.5 bg-orange-500 rounded-full flex-shrink-0"></div>
+                  <span class="text-sm font-semibold text-gray-700">Chưa khám: <span class="font-bold">{{ unexaminedStudents() }}</span> em</span>
+              </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select (change)="handleGradeFilterChange($event)" class="col-span-1 w-full p-2 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500">
+              <option value="all">Tất cả khối</option>
+              @for(group of gradeStructure(); track group.name) {
+                <optgroup [label]="group.name">
+                  @for(grade of group.grades; track grade.id) {
+                    <option [value]="grade.id">{{ grade.name }}</option>
+                  }
+                </optgroup>
+              }
+            </select>
+            <select (change)="handleClassFilterChange($event)" [value]="selectedClassId()" [disabled]="selectedGradeId() !== 'all' && availableClasses().length === 0" class="col-span-1 w-full p-2 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100">
+              <option value="all">Tất cả lớp</option>
+              @if (selectedGradeId() === 'all') {
+                @for(group of gradeStructure(); track group.name) {
+                  <optgroup [label]="group.name">
+                    @for(grade of group.grades; track grade.id) {
+                      @for(cls of grade.classes; track cls.id) {
+                        <option [value]="cls.id">{{ cls.name }}</option>
+                      }
+                    }
+                  </optgroup>
+                }
+              } @else {
+                @for(cls of availableClasses(); track cls.id) {
+                  <option [value]="cls.id">{{ cls.name }}</option>
+                }
+              }
+            </select>
+            <div class="relative col-span-2">
+              <input type="search" placeholder="Tìm tên hoặc mã số..." 
+                [value]="searchTerm()" (input)="handleSearchInput($event)"
+                class="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="w-4 h-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-y-auto flex-grow">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50 sticky top-0">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Học sinh</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lớp</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              @for (student of filteredStudentList(); track student.id) {
+                <tr (click)="selectStudent(student)" class="hover:bg-gray-50 cursor-pointer" [class.bg-indigo-50]="selectedStudent()?.id === student.id">
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <div class="text-sm font-medium text-gray-900">{{ student.name }}</div>
+                    <div class="text-xs text-gray-500">{{ student.studentCode }}</div>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{{ student.className }}</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                          [class.bg-red-100]="student.status === 'Chưa khám'"
+                          [class.text-red-800]="student.status === 'Chưa khám'"
+                          [class.bg-green-100]="student.status === 'Đã khám'"
+                          [class.text-green-800]="student.status === 'Đã khám'">
+                      {{ student.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (filteredStudentList().length === 0) {
+            <p class="text-center text-gray-500 py-10">Không tìm thấy học sinh nào.</p>
+          }
+        </div>
+      </div>
+      <div class="w-2/3 flex-grow p-6 sm:p-8 md:p-10 overflow-y-auto">
+        @if (selectedStudent(); as student) {
+          @let record = student.healthRecord;
+          <div class="bg-white rounded-xl shadow-lg p-8 max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+              <div>
+                <h1 class="text-2xl font-bold text-gray-800">Phiếu Khám Sức Khỏe</h1>
+                <p class="text-lg text-gray-600 mt-1">Học sinh: <span class="font-semibold">{{ student.name }}</span> - Lớp: <span class="font-semibold">{{ student.className }}</span></p>
+              </div>
+              <div class="flex items-center space-x-2">
+                 <span class="w-4 h-4 rounded-full" 
+                       [class.bg-red-500]="student.status === 'Chưa khám'"
+                       [class.bg-green-500]="student.status === 'Đã khám'"></span>
+                 <span class="font-semibold"
+                       [class.text-red-700]="student.status === 'Chưa khám'"
+                       [class.text-green-700]="student.status === 'Đã khám'">{{ student.status }}</span>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div class="p-4 rounded-lg bg-indigo-50 border border-indigo-200">
+                <h2 class="text-xl font-bold text-indigo-800">NHI KHOA</h2>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">a) Tuần hoàn:</label>
+                  <input type="text" [value]="record.tuanHoan" (input)="updateHealthRecordField('tuanHoan', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.tuanHoan">
+                  @if (healthRecordFormTouched() && !record.tuanHoan) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">b) Hô hấp:</label>
+                  <input type="text" [value]="record.hoHap" (input)="updateHealthRecordField('hoHap', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.hoHap">
+                  @if (healthRecordFormTouched() && !record.hoHap) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">c) Tiêu hoá:</label>
+                  <input type="text" [value]="record.tieuHoa" (input)="updateHealthRecordField('tieuHoa', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.tieuHoa">
+                  @if (healthRecordFormTouched() && !record.tieuHoa) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">d) Thận – Tiết niệu:</label>
+                  <input type="text" [value]="record.thanTietNieu" (input)="updateHealthRecordField('thanTietNieu', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.thanTietNieu">
+                  @if (healthRecordFormTouched() && !record.thanTietNieu) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-medium text-gray-700">đ) Thần kinh – Tâm thần:</label>
+                  <input type="text" [value]="record.thanKinhTamThan" (input)="updateHealthRecordField('thanKinhTamThan', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.thanKinhTamThan">
+                  @if (healthRecordFormTouched() && !record.thanKinhTamThan) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-medium text-gray-700">e) Khám lâm sàng khác:</label>
+                  <input type="text" [value]="record.khamLamSangKhac" (input)="updateHealthRecordField('khamLamSangKhac', $event)" 
+                         class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                         [class.border-red-500]="healthRecordFormTouched() && !record.khamLamSangKhac">
+                   @if (healthRecordFormTouched() && !record.khamLamSangKhac) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                  }
+                </div>
+              </div>
+              <div class="pt-4 border-t">
+                 <label class="block text-sm font-bold text-gray-800">Kết luận:</label>
+                 <textarea [value]="record.ketLuan" (input)="updateHealthRecordField('ketLuan', $event)" rows="4" 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                           [class.border-red-500]="healthRecordFormTouched() && !record.ketLuan"></textarea>
+                 @if (healthRecordFormTouched() && !record.ketLuan) {
+                    <p class="mt-1 text-sm text-red-600">Vui lòng nhập thông tin.</p>
+                 }
+              </div>
+
+              <!-- Signature Section -->
+              <div class="pt-4 border-t">
+                <label class="block text-sm font-bold text-gray-800 mb-2">Bác sĩ ký tên:</label>
+                @if (healthRecordFormTouched() && !student.healthRecord.signature) {
+                  <p class="mb-2 text-sm text-red-600">Vui lòng ký tên.</p>
+                }
+                @if(student.healthRecord.signature; as signatureUrl) {
+                  <div class="border rounded-lg p-4 bg-gray-50 flex flex-col items-center">
+                    <img [src]="signatureUrl" alt="Chữ ký" class="max-h-32 border rounded-md bg-white">
+                    <button (click)="changeSignature()" class="mt-4 px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition-colors">
+                      Thay đổi chữ ký
+                    </button>
+                  </div>
+                } @else {
+                  <div class="border border-gray-300 rounded-lg bg-white" [class.border-red-500]="healthRecordFormTouched() && !student.healthRecord.signature">
+                    <div class="flex border-b">
+                      <button (click)="selectSignatureTab('draw')" 
+                              class="flex-1 px-4 py-3 text-sm font-medium flex items-center justify-center space-x-2 transition-colors"
+                              [class.border-b-2]="signatureTab() === 'draw'"
+                              [class.border-blue-500]="signatureTab() === 'draw'"
+                              [class.text-blue-600]="signatureTab() === 'draw'"
+                              [class.text-gray-500]="signatureTab() !== 'draw'"
+                              [class.hover:bg-gray-50]="signatureTab() !== 'draw'">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                        <span>Vẽ chữ ký</span>
+                      </button>
+                      <button (click)="selectSignatureTab('upload')" 
+                              class="flex-1 px-4 py-3 text-sm font-medium flex items-center justify-center space-x-2 transition-colors"
+                              [class.border-b-2]="signatureTab() === 'upload'"
+                              [class.border-blue-500]="signatureTab() === 'upload'"
+                              [class.text-blue-600]="signatureTab() === 'upload'"
+                              [class.text-gray-500]="signatureTab() !== 'upload'"
+                              [class.hover:bg-gray-50]="signatureTab() !== 'upload'">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                         </svg>
+                        <span>Tải ảnh lên</span>
+                      </button>
+                    </div>
+                    <div class="p-4">
+                      @if(signatureTab() === 'draw') {
+                        <div class="relative">
+                          <canvas id="signature-pad" class="w-full h-48 border border-gray-300 rounded-lg bg-slate-50"></canvas>
+                          <span class="absolute bottom-2 right-4 text-gray-400 pointer-events-none">Khu vực ký tên</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                          <button (click)="clearSignature()" class="flex items-center space-x-2 text-gray-600 hover:text-red-600 font-medium py-2 px-3 rounded-md transition-colors hover:bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                            </svg>
+                            <span>Xóa</span>
+                          </button>
+                          <button (click)="applySignature()" class="px-5 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 flex items-center space-x-2 shadow-sm shadow-blue-500/20">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                             </svg>
+                            <span>Áp dụng</span>
+                          </button>
+                        </div>
+                      }
+                      @if(signatureTab() === 'upload') {
+                        <div class="flex items-center justify-center w-full">
+                          <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-48 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                              <div class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                  <svg class="w-8 h-8 mb-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+                                  </svg>
+                                  <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Nhấn để tải lên</span></p>
+                                  <p class="text-xs text-gray-500">PNG, JPG</p>
+                              </div>
+                              <input id="dropzone-file" type="file" class="hidden" accept="image/png, image/jpeg" (change)="handleSignatureUpload($event)" />
+                          </label>
+                        </div> 
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <div class="flex justify-end pt-6">
+                <button (click)="saveHealthRecord()" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg">
+                  Lưu kết quả
+                </button>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="flex items-center justify-center h-full">
+            <div class="text-center p-8 bg-white rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-800">Chào mừng, {{ displayedUserName() }}!</h2>
+                <p class="mt-4 text-gray-600">Vui lòng chọn một học sinh từ danh sách bên trái để bắt đầu phiên làm việc.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </main>
+  }
+
+  }
+
+  <!-- MODALS -->
+  @if(showWelcomeAnimation()) {
+    <div (click)="startWorkingSession()" 
+         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm cursor-pointer transition-opacity duration-500"
+         [class.opacity-0]="isWelcomeScreenExiting()">
+      <div class="text-center text-white transform transition-all duration-500"
+           [class.scale-125]="isWelcomeScreenExiting()">
+        @if(loggedInDoctorInfo(); as doctor) {
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">Chào mừng, Bác sĩ {{ doctor.name }}!</h1>
+        }
+        <p class="mt-6 text-xl text-slate-300">
+          Nhấn để bắt đầu<span class="inline-block animate-pulse">...</span>
+        </p>
+      </div>
+    </div>
+  }
+
+  @if (detailedPeriod(); as period) {
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between p-4 border-b">
+          <h2 class="text-xl font-bold text-gray-800">Chi tiết đăng nhập: {{ period.name }} ({{selectedYear()}})</h2>
+          <button (click)="closeDetailsModal()" class="text-gray-400 hover:text-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="p-6 overflow-y-auto">
+          @if (period.link; as link) {
+            @let loggedInDoctors = getLoggedInDoctors(link.activity);
+            @if(loggedInDoctors.length > 0) {
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tên Bác sĩ</th>
+                      <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CCCD</th>
+                      <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Chuyên khoa</th>
+                      <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ngày đăng nhập</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    @for (doc of loggedInDoctors; track doc.cccd + doc.specialty) {
+                      <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ doc.name }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ doc.cccd }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ doc.specialty }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ doc.accessTime }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            } @else {
+               <p class="text-center text-gray-500 py-8">Chưa có bác sĩ nào đăng nhập.</p>
+            }
+          }
+        </div>
+        <div class="p-4 bg-gray-50 border-t text-right">
+          <button (click)="closeDetailsModal()" class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+  
+  @if(showReviewPopup()) {
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg">
+            <div class="p-6">
+                <h2 class="text-xl font-bold text-gray-800 text-center">Xác nhận thông tin</h2>
+                <p class="text-center text-gray-500 mt-2">Vui lòng kiểm tra lại thông tin trước khi đăng nhập.</p>
+                <div class="mt-6 space-y-4 text-left p-4 bg-slate-50 rounded-lg border">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Họ và tên:</p>
+                        <p class="text-lg font-semibold text-gray-800">{{ doctorName() }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Số CCCD:</p>
+                        <p class="text-lg font-semibold text-gray-800">{{ doctorCccd() }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Chuyên khoa đăng ký:</p>
+                        <ul class="list-disc list-inside mt-1">
+                            @for(spec of selectedSpecialties(); track spec) {
+                                <li class="text-lg font-semibold text-gray-800">{{ spec }}</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 flex justify-end space-x-4 rounded-b-xl">
+                <button (click)="closeReviewModal()" class="px-6 py-2 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition-colors">
+                    Huỷ
+                </button>
+                <button (click)="confirmLogin()" class="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+  }
+
+  @if (showSpecialtyConflictPopup()) {
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg">
+        <div class="p-6 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+          </svg>
+          <h2 class="text-xl font-bold text-gray-800 mt-4">Chuyên khoa đã được đăng ký</h2>
+          <p class="mt-2 text-gray-600">Một hoặc nhiều chuyên khoa bạn chọn đã có người đảm nhận. Vui lòng chọn chuyên khoa khác.</p>
+          <div class="mt-4 text-left p-4 bg-red-50 border border-red-200 rounded-lg space-y-2">
+            @for(conflict of conflictingSpecialties(); track conflict.specialty) {
+              <p class="text-gray-700">
+                - Chuyên khoa <strong>{{ conflict.specialty }}</strong> đã được <strong>{{ conflict.doctor }}</strong> đăng ký.
+              </p>
+            }
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 flex justify-end space-x-4 rounded-b-xl">
+          <button (click)="closeSpecialtyConflictModal()" class="px-6 py-2 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition-colors">
+            Đóng
+          </button>
+          <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+            Liên hệ hỗ trợ
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showDateValidationError()) {
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-md">
+        <div class="p-6 text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+            <h2 class="text-xl font-bold text-gray-800 mt-4">Thông báo</h2>
+            <p class="mt-4 text-gray-600">
+                Chưa đến thời gian tạo đường dẫn cho <strong>Khám đợt 2</strong>.
+                <br>
+                Vui lòng quay lại sau ngày <strong>01/03/{{selectedYear().split('-')[1]}}</strong>.
+            </p>
+        </div>
+        <div class="p-4 bg-gray-50 text-center">
+          <button (click)="closeDateValidationErrorModal()" class="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
+            Đã hiểu
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showYearValidationError()) {
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md text-center p-8 flex flex-col items-center">
+          <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mb-6">
+              <div class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                  !
+              </div>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800 mb-4">Thông báo</h2>
+          @let info = nextYearInfo();
+          <p class="text-gray-600 leading-relaxed">
+              Kính thưa Quý Thầy/Cô, <strong>Năm học {{ info.nextYear }}</strong> chỉ có thể được khởi tạo sau ngày <strong>{{ info.unlockDate }}</strong> (khi Năm học {{ info.previousYear }} đã kết thúc).
+              <br><br>
+              Kính mong Thầy/Cô vui lòng quay lại sau thời gian này.
+          </p>
+          <button (click)="closeYearValidationErrorModal()" class="mt-8 w-full max-w-xs px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30">
+              Đồng ý
+          </button>
+      </div>
+    </div>
+  }
+
+  @if(showSaveSuccessPopup()) {
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-2xl w-full max-w-md">
+        <div class="p-8 text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-16 w-16 text-green-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <h2 class="text-2xl font-bold text-gray-800 mt-4">Thành công!</h2>
+            @if(selectedStudent(); as student) {
+              <p class="mt-2 text-gray-600">
+                Đã lưu kết quả khám cho học sinh <strong>{{ student.name }}</strong>.
+              </p>
+            }
+        </div>
+        <div class="p-4 bg-gray-50 text-center rounded-b-xl">
+          <button (click)="closeSaveSuccessPopup()" class="px-8 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

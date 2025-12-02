@@ -1,0 +1,5 @@
+{
+  "name": "School Management System",
+  "description": "A user interface for a school management system, allowing users to select from various administrative functions.",
+  "requestFramePermissions": []
+}
